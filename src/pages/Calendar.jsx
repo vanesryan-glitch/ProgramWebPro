@@ -146,16 +146,16 @@ const Calendar = () => {
     .filter(t => filterPriority === "Semua" ? true : t.priority === filterPriority);
 
   return (
-    <div className="container">
-        <h1 style={{ textAlign: "center", margin: "3rem 0", color: "var(--secondary-ui)", fontWeight: 800 }}>Jadwal Akademik & Tugas</h1>
+    <div className="container calendar-page">
+        <h1 className="calendar-title">Jadwal Akademik & Tugas</h1>
 
         <div className="calendar-main-layout">
           <div className="calendar-left-pane">
-            <div className="calendar-nav-container" style={{boxShadow: "none", padding: "0 0 1.5rem 0", marginBottom: "1.5rem", borderBottom: "1px solid #f1f5f9"}}>
+            <div className="calendar-nav-container">
                 <button className="calendar-nav-btn" onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() - 1)))}>
                   <i className="ri-arrow-left-s-line"></i> Prev
                 </button>
-                <h2 style={{ color: "var(--secondary-ui)", fontSize: "1.4rem" }}>{monthYearStr}</h2>    
+                <h2 className="calendar-month-title">{monthYearStr}</h2>    
                 <button className="calendar-nav-btn" onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() + 1)))}>
                   Next <i className="ri-arrow-right-s-line"></i>
                 </button>
@@ -170,7 +170,7 @@ const Calendar = () => {
               <div className="task-form-container">
                 <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem"}}>
                   <h2 style={{ fontSize: "1.4rem", color: "var(--secondary-ui)" }}>{editingTask ? "Edit Tugas" : "Tambah Tugas"}</h2>
-                  <span style={{background: "var(--accent-color)", color: "white", padding: "4px 12px", borderRadius: "20px", fontSize: "0.85rem"}}>{selectedDate}</span>
+                  <span className="selected-date-tag">{selectedDate}</span>
                 </div>
                 <form onSubmit={handleSave}>
                   <div className="form-group">
@@ -197,7 +197,7 @@ const Calendar = () => {
                           <select 
                             value={formData.priority} 
                             onChange={(e) => setFormData({...formData, priority: e.target.value})}
-                            style={{ width: "100%", padding: "0.75rem", borderRadius: "0.75rem", border: "1.5px solid #e2e8f0" }}
+                            className="priority-select"
                           >
                               <option value="Tinggi">Tinggi</option>
                               <option value="Sedang">Sedang</option>
@@ -213,40 +213,40 @@ const Calendar = () => {
                         onChange={(e) => setFormData({...formData, description: e.target.value})}
                       ></textarea>     
                   </div>
-                  <button type="submit" className="btn-primary" style={{ width: "100%", marginTop: "1rem" }}>
+                  <button type="submit" className="btn-primary btn-full">
                     {editingTask ? "Update Jadwal" : "Simpan Jadwal"}
                   </button>
-                  <button type="button" className="btn-secondary" style={{ width: "100%", marginTop: "0.5rem", border: "none" }} onClick={() => setSelectedDate(null)}>Batal</button>
+                  <button type="button" className="btn-secondary btn-cancel-task" onClick={() => setSelectedDate(null)}>Batal</button>
                 </form>
               </div>
             ) : (
               <div className="form-placeholder">
                 <i className="ri-calendar-check-line"></i>
-                <p>Pilih tanggal pada kalender untuk <br/><strong>mulai mengatur tugas</strong>.</p>
+                <p>Pilih tanggal pada kalender untuk <strong>mulai mengatur tugas</strong>.</p>
               </div>
             )}
           </div>
         </div>
 
         <div className="task-summary-section">
-            <div className="task-summary-header" style={{ flexWrap: "wrap", gap: "1rem" }}>
-                <h3 style={{ color: "var(--secondary-ui)", minWidth: "250px" }}><i className="ri-alarm-line" style={{ color: "var(--accent-color)", marginRight: "8px" }}></i> Daftar Alarm & Tugas</h3>
+            <div className="task-summary-header">
+                <h3 className="task-summary-title"><i className="ri-alarm-line task-summary-icon"></i> Daftar Alarm & Tugas</h3>
                 
-                <div className="task-controls" style={{ display: "flex", gap: "0.75rem", flex: 1, justifyContent: "flex-end" }}>
-                  <div style={{ position: "relative", flex: 1, maxWidth: "300px" }}>
-                    <i className="ri-search-line" style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }}></i>
+                <div className="task-controls-wrapper">
+                  <div className="task-search-wrapper">
+                    <i className="ri-search-line task-search-icon"></i>
                     <input 
                       type="text" 
                       placeholder="Cari tugas..." 
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      style={{ padding: "0.5rem 1rem 0.5rem 2.2rem", borderRadius: "10px", border: "1.5px solid #e2e8f0", width: "100%" }}
+                      className="task-search-input"
                     />
                   </div>
                   <select 
                     value={filterPriority}
                     onChange={(e) => setFilterPriority(e.target.value)}
-                    style={{ padding: "0.5rem", borderRadius: "10px", border: "1.5px solid #e2e8f0" }}
+                    className="task-filter-select"
                   >
                     <option value="Semua">Semua Prioritas</option>
                     <option value="Tinggi">Tinggi</option>
@@ -258,8 +258,8 @@ const Calendar = () => {
 
             <div className="task-grid">
                 {filteredTasks.length === 0 ? (
-                  <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "3rem", color: "var(--text-muted)" }}> 
-                      <i className="ri-calendar-todo-line" style={{ fontSize: "3rem", opacity: 0.2, marginBottom: "1rem", display: "block" }}></i>
+                  <div className="task-empty-state"> 
+                      <i className="ri-calendar-todo-line task-empty-icon"></i>
                       {allTasks.length === 0 ? "Belum ada jadwal yang diset." : "Tidak ada tugas yang cocok dengan pencarian."}
                   </div>
                 ) : (
@@ -269,26 +269,26 @@ const Calendar = () => {
                       opacity: task.completed ? 0.6 : 1,
                       background: task.completed ? "#f1f5f9" : "#f8fafc"
                     }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
-                            <div style={{ display: "flex", gap: "12px", alignItems: "start" }}>
+                        <div className="task-card-content">
+                            <div className="task-info-group">
                               <input 
                                 type="checkbox" 
                                 checked={task.completed} 
                                 onChange={() => toggleComplete(task.id)}
-                                style={{ marginTop: "6px", width: "18px", height: "18px", cursor: "pointer" }}
+                                className="task-checkbox"
                               />
                               <div>
                                 <h4 style={{ textDecoration: task.completed ? "line-through" : "none" }}>{task.title}</h4>
                                 <span className="time-tag"><i className="ri-alarm-line"></i> {task.time}</span>
                               </div>
                             </div>
-                            <div style={{display: "flex", gap: "8px"}}>
-                              <button onClick={() => startEdit(task)} style={{border: "none", background: "#f1f5f9", padding: "5px", borderRadius: "5px", cursor: "pointer"}} title="Edit"><i className="ri-edit-line" style={{color: "var(--accent-color)"}}></i></button>
-                              <button onClick={() => deleteTask(task.id)} style={{border: "none", background: "#fee2e2", padding: "5px", borderRadius: "5px", cursor: "pointer"}} title="Hapus"><i className="ri-delete-bin-line" style={{color: "#ef4444"}}></i></button>
+                            <div className="task-actions-group">
+                              <button onClick={() => startEdit(task)} className="task-edit-btn" title="Edit"><i className="ri-edit-line" style={{color: "var(--accent-color)"}}></i></button>
+                              <button onClick={() => deleteTask(task.id)} className="task-delete-btn" title="Hapus"><i className="ri-delete-bin-line" style={{color: "#ef4444"}}></i></button>
                             </div>
                         </div>
-                        <p style={{ fontSize: "0.85rem", color: "var(--text-main)", margin: "0.5rem 0 0.5rem 30px" }}>{task.description}</p>     
-                        <span className="date-tag" style={{ marginLeft: "30px" }}><i className="ri-calendar-line"></i> {task.event_date}</span>
+                        <p className="task-desc">{task.description}</p>     
+                        <span className="date-tag task-date-tag"><i className="ri-calendar-line"></i> {task.event_date}</span>
                     </div>
                   ))
                 )}

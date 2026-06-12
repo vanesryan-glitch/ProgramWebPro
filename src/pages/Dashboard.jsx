@@ -55,8 +55,8 @@ const Dashboard = () => {
                     <span>2 jam yang lalu</span>
                   </div>
                 </div>
-                <div style={{ padding: "0.8rem", textAlign: "center", fontSize: "0.8rem" }}>
-                  <a href="#" style={{ color: "var(--accent-color)", textDecoration: "none", fontWeight: 600 }}>Lihat Semua</a>
+                <div className="notif-footer">
+                  <a href="#">Lihat Semua</a>
                 </div>
               </div>
             )}
@@ -69,13 +69,14 @@ const Dashboard = () => {
           <h3>24</h3>
           <p>Catatan Tersimpan</p>
         </div>
-        <div className="stat-card-simple" style={{ borderLeftColor: "#10b981" }}>
+        <div className="stat-card-simple stat-card-success">
           <h3>8</h3>
           <p>Tugas Minggu Ini</p>
         </div>
       </div>
 
-      <h3 style={{ color: "var(--secondary-ui)", marginBottom: "1.5rem" }}>Akses Cepat</h3>
+      <h3 className="dashboard-section-title">Akses Cepat</h3>
+
       <div className="feature-grid">
         <Link to="/calendar" className="feature-box">
           <i className="ri-calendar-todo-line"></i>
@@ -91,11 +92,6 @@ const Dashboard = () => {
           <i className="ri-group-line"></i>
           <h4>Kolaborasi</h4>
           <p>Belajar bareng teman di ruang diskusi.</p>
-        </Link>
-        <Link to="/scan-handwriting" className="feature-box">
-          <i className="ri-camera-lens-line"></i>
-          <h4>Scan Tulis Tangan</h4>
-          <p>Ubah tulisan tangan menjadi catatan digital.</p>
         </Link>
       </div>
     </div>

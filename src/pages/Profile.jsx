@@ -1,27 +1,26 @@
 ﻿import React, { useState } from "react";
-import Sidebar from "../components/Sidebar";
-import "../styles/main.css";
+import "../styles/mainprofile.css";
 
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("edit");
 
   return (
-    <div className="profile-container" style={{ maxWidth: "900px", margin: "40px auto", padding: "0 20px" }}>
-        <div className="profile-card" style={{ background: "white", borderRadius: "20px", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.05)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-            <div className="profile-hero" style={{ background: "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)", height: "160px", position: "relative" }}></div>
+    <div className="profile-container">
+        <div className="profile-card">
+            <div className="profile-hero"></div>
             
-            <div className="profile-info-header" style={{ padding: "0 40px", marginTop: "-60px", display: "flex", alignItems: "flex-end", gap: "24px", marginBottom: "30px", position: "relative", zIndex: 10 }}>
+            <div className="profile-info-header">
                 <div className="profile-avatar-wrapper">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=wincarlinn" alt="Avatar" className="profile-avatar" style={{ width: "120px", height: "120px", borderRadius: "24px", border: "4px solid white", background: "white", boxShadow: "0 10px 15px -3px rgba(0,0,0,0.1)" }} />
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="Avatar" className="profile-avatar" />
                 </div>
                 <div className="profile-name-section">
-                    <h1 style={{ fontSize: "1.75rem", color: "#111827", marginBottom: "4px" }}>Wincarlinn</h1>
-                    <p style={{ color: "#6b7280", fontSize: "0.95rem" }}>Mahasiswa • Akun terverifikasi</p>
+                    <h1>John Doe</h1>
+                    <p>Mahasiswa • Akun terverifikasi</p>
                 </div>
             </div>
 
-            <div className="profile-body" style={{ display: "grid", gridTemplateColumns: "240px 1fr", gap: "40px", padding: "0 40px 40px" }}>
-                <aside className="profile-nav" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <div className="profile-body">
+                <aside className="profile-nav">
                     { [
                       { id: "edit", icon: "ri-user-3-line", label: "Info Pribadi" },
                       { id: "security", icon: "ri-lock-password-line", label: "Keamanan" },
@@ -33,62 +32,50 @@ const Profile = () => {
                         key={item.id}
                         className={`profile-nav-btn ${activeTab === item.id ? "active" : ""}`}
                         onClick={() => setActiveTab(item.id)}
-                        style={{
-                          display: "flex", alignItems: "center", gap: "12px", padding: "12px 16px", borderRadius: "12px", border: "none", 
-                          background: activeTab === item.id ? "#eef2ff" : "transparent", color: activeTab === item.id ? "#4f46e5" : "#4b5563",
-                          fontWeight: "500", cursor: "pointer", textAlign: "left"
-                        }}
                       >
-                        <i className={item.icon} style={{ fontSize: "1.2rem" }}></i> {item.label}
+                        <i className={item.icon}></i> {item.label}
                       </button>
                     ))}
-                    <div style={{ height: "1px", background: "#f3f4f6", margin: "8px 0" }}></div>
-                    <a href="/" style={{
-                      display: "flex", alignItems: "center", gap: "12px", padding: "12px 16px", borderRadius: "12px", border: "none", 
-                      background: "transparent", color: "#ef4444",
-                      fontWeight: "600", cursor: "pointer", textAlign: "left", textDecoration: "none"
-                    }}>
-                      <i className="ri-logout-box-line" style={{ fontSize: "1.2rem" }}></i> Keluar
+                    <div className="profile-nav-divider"></div>
+                    <a href="/" className="profile-logout-btn">
+                      <i className="ri-logout-box-line"></i> Keluar
                     </a>
                 </aside>
 
                 <main className="profile-content">
-                    <div className="profile-content-box" style={{ background: "#f9fafb", borderRadius: "16px", padding: "32px", border: "1px solid #f3f4f6" }}>
+                    <div className="profile-content-box">
                         {activeTab === "edit" && (
                             <form onSubmit={(e) => { e.preventDefault(); alert("Berhasil Disimpan!"); }}>
-                                <div className="form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
-                                    <div className="form-item" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                                        <label style={{ fontSize: "0.875rem", fontWeight: "600", color: "#374151" }}>Nama Depan</label>
-                                        <input type="text" defaultValue="Wincarlinn" style={{ padding: "12px 16px", borderRadius: "10px", border: "1.5px solid #e5e7eb" }} />
+                                <div className="form-grid">
+                                    <div className="form-item">
+                                        <label>Nama Depan</label>
+                                        <input type="text" defaultValue="John Doe" />
                                     </div>
-                                    <div className="form-item" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                                        <label style={{ fontSize: "0.875rem", fontWeight: "600", color: "#374151" }}>Nama Belakang</label>
-                                        <input type="text" defaultValue="" style={{ padding: "12px 16px", borderRadius: "10px", border: "1.5px solid #e5e7eb" }} />
+                                    <div className="form-item">
+                                        <label>Nama Belakang</label>
+                                        <input type="text" defaultValue="" />
                                     </div>
-                                    <div className="form-item full" style={{ gridColumn: "span 2", display: "flex", flexDirection: "column", gap: "8px" }}>
-                                        <label style={{ fontSize: "0.875rem", fontWeight: "600", color: "#374151" }}>Alamat Email</label>
-                                        <input type="email" defaultValue="wincarlinn@gmail.com" disabled style={{ padding: "12px 16px", borderRadius: "10px", border: "1.5px solid #e5e7eb" }} />
+                                    <div className="form-item full">
+                                        <label>Alamat Email</label>
+                                        <input type="email" defaultValue="JohnDoe1@gmail.com" disabled />
                                     </div>
                                 </div>
 
-                                <div className="profile-actions" style={{ marginTop: "32px", display: "flex", justifyContent: "flex-end", gap: "12px" }}>
-                                    <button type="button" className="btn-ghost" style={{ padding: "12px 24px", borderRadius: "10px", border: "1.5px solid #e5e7eb", background: "white" }}>Batal</button>
-                                    <button type="submit" className="btn-save" style={{ padding: "12px 28px", borderRadius: "10px", border: "none", background: "#4f46e5", color: "white", fontWeight: "600", cursor: "pointer" }}>Simpan Perubahan</button>
+                                <div className="profile-actions">
+                                    <button type="button" className="btn-ghost">Batal</button>
+                                    <button type="submit" className="btn-save">Simpan Perubahan</button>
                                 </div>
                             </form>
                         )}
 
                         {(activeTab === "security" || activeTab === "notif" || activeTab === "privacy" || activeTab === "history") && (
-                            <div style={{ textAlign: "center", padding: "40px 0" }}>
-                                <i className="ri-settings-4-line" style={{ fontSize: "3rem", color: "#d1d5db" }}></i>
-                                <p style={{ color: "#6b7280", marginTop: "16px" }}>Fitur ini sedang dalam pengembangan.</p>
+                            <div className="developing-feature">
+                                <i className="ri-settings-4-line"></i>
+                                <p>Fitur ini sedang dalam pengembangan.</p>
                             </div>
                         )}
                     </div>
                 </main>
-
-
-
             </div>
         </div>
     </div>

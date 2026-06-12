@@ -10,7 +10,6 @@ import Profile from "./pages/Profile";
 import Calendar from "./pages/Calendar";
 import Cloud from "./pages/Cloud";
 import Collaboration from "./pages/Collaboration";
-import ScanHandwriting from "./pages/ScanHandwriting";
 
 function AppContent() {
   const location = useLocation();
@@ -30,7 +29,6 @@ function AppContent() {
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/cloud" element={<Cloud />} />
           <Route path="/collaboration" element={<Collaboration />} />
-          <Route path="/scan-handwriting" element={<ScanHandwriting />} />
         </Routes>
       </main>
       {!hideNavFooter && <Footer />}

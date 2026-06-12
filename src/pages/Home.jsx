@@ -69,7 +69,7 @@ const Home = () => {
         <div className="cta-box">
           <h2>Siap Untuk Meningkatkan Nilai Anda?</h2>
           <p>Bergabunglah dengan ribuan pelajar lainnya yang telah bertransformasi dengan Smart Noted.</p>
-          <Link to="/dashboard" className="btn-primary" style={{ background: "white", color: "var(--secondary-ui)" }}>Mulai Belajar Gratis</Link>
+          <Link to="/dashboard" className="btn-primary btn-white">Mulai Belajar Gratis</Link>
         </div>
       </section>
     </div>

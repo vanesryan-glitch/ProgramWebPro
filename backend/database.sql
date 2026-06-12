@@ -38,16 +38,6 @@ CREATE TABLE IF NOT EXISTS cloud_storage (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 5. TABEL HASIL SCAN (OCR)
-CREATE TABLE IF NOT EXISTS scan_results (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    title VARCHAR(100) NOT NULL,
-    scanned_text TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
-
 -- 6. DUMMY DATA
 -- Admin
 INSERT INTO users (username, email, password, role) VALUES 

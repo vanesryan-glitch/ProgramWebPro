@@ -90,7 +90,8 @@
     z-index: 10;
 }
 
-.input-wrapper input, .input-wrapper select {
+.input-wrapper input,
+.input-wrapper select {
     width: 100%;
     padding: 14px 16px;
     border: 1px solid var(--border);
@@ -156,7 +157,8 @@
     letter-spacing: 0.05em;
 }
 
-.divider::before, .divider::after {
+.divider::before,
+.divider::after {
     content: "";
     flex: 1;
     height: 1px;
