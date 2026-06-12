@@ -16,7 +16,7 @@ class AuthController {
         $user = $this->authModel->findByEmail($data['email']);
         if ($user && password_verify($data['password'], $user['password'])) {
             unset($user['password']);
-            return ["status" => "success", "data" => $user]; // Data user termasuk role
+            return ["status" => "success", "data" => $user];
         }
         return ["status" => "error", "message" => "Email atau password salah"];
     }

@@ -2,13 +2,12 @@
 CREATE DATABASE IF NOT EXISTS smart_noted;
 USE smart_noted;
 
--- 2. TABEL USERS (Mendukung Role: Admin & User)
+-- 2. TABEL USERS
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    role ENUM('user', 'admin') DEFAULT 'user',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -39,10 +38,5 @@ CREATE TABLE IF NOT EXISTS cloud_storage (
 );
 
 -- 6. DUMMY DATA
--- Admin
-INSERT INTO users (username, email, password, role) VALUES 
-('admin_smart', 'admin@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
-
--- User Biasa
-INSERT INTO users (username, email, password, role) VALUES 
-('user_biasa', 'user@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'user');
+INSERT INTO users (username, email, password) VALUES 
+('user_biasa', 'user@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');

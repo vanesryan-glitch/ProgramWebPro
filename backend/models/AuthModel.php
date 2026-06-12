@@ -23,11 +23,11 @@ class AuthModel {
         return $stmt->get_result()->num_rows > 0;
     }
 
-    public function register($username, $email, $password, $role = 'user') {
+    public function register($username, $email, $password) {
         $hashed = password_hash($password, PASSWORD_BCRYPT);
-        $query = "INSERT INTO " . $this->table . " (username, email, password, role) VALUES (?, ?, ?, ?)";
+        $query = "INSERT INTO " . $this->table . " (username, email, password) VALUES (?, ?, ?)";
         $stmt = $this->conn->prepare($query);
-        $stmt->bind_param("ssss", $username, $email, $hashed, $role);
+        $stmt->bind_param("sss", $username, $email, $hashed);
         return $stmt->execute();
     }
 }
