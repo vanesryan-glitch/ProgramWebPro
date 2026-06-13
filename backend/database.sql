@@ -6,7 +6,6 @@ USE smart_noted;
 
 -- ==========================================
 -- 2. TABEL USERS 
--- (Fitur Role/Account Type Telah Dihapus)
 -- ==========================================
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
