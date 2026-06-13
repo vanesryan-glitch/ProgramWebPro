@@ -3,6 +3,13 @@ import "../styles/mainprofile.css";
 
 const Profile = () => {
   const [activeTab, setActiveTab] = useState("edit");
+  
+  // Ambil data user dari localStorage
+  const storedUser = JSON.parse(localStorage.getItem("user")) || { 
+    username: "Guest", 
+    email: "guest@example.com"
+  };
+  const [user, setUser] = useState(storedUser);
 
   return (
     <div className="profile-container">
@@ -11,11 +18,11 @@ const Profile = () => {
             
             <div className="profile-info-header">
                 <div className="profile-avatar-wrapper">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="Avatar" className="profile-avatar" />
+                    <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.username}`} alt="Avatar" className="profile-avatar" />
                 </div>
                 <div className="profile-name-section">
-                    <h1>John Doe</h1>
-                    <p>Mahasiswa • Akun terverifikasi</p>
+                    <h1>{user.username}</h1>
+                    <p>Akun terverifikasi</p>
                 </div>
             </div>
 
@@ -24,9 +31,7 @@ const Profile = () => {
                     { [
                       { id: "edit", icon: "ri-user-3-line", label: "Info Pribadi" },
                       { id: "security", icon: "ri-lock-password-line", label: "Keamanan" },
-                      { id: "notif", icon: "ri-notification-3-line", label: "Notifikasi" },
-                      { id: "privacy", icon: "ri-shield-user-line", label: "Privasi" },
-                      { id: "history", icon: "ri-history-line", label: "Riwayat Aktivitas" }
+                      { id: "notif", icon: "ri-notification-3-line", label: "Notifikasi" }
                     ].map(item => (
                       <button 
                         key={item.id}
@@ -37,9 +42,9 @@ const Profile = () => {
                       </button>
                     ))}
                     <div className="profile-nav-divider"></div>
-                    <a href="/" className="profile-logout-btn">
+                    <button className="profile-logout-btn" onClick={() => { localStorage.removeItem("user"); window.location.href="/"; }}>
                       <i className="ri-logout-box-line"></i> Keluar
-                    </a>
+                    </button>
                 </aside>
 
                 <main className="profile-content">
@@ -47,17 +52,13 @@ const Profile = () => {
                         {activeTab === "edit" && (
                             <form onSubmit={(e) => { e.preventDefault(); alert("Berhasil Disimpan!"); }}>
                                 <div className="form-grid">
-                                    <div className="form-item">
-                                        <label>Nama Depan</label>
-                                        <input type="text" defaultValue="John Doe" />
-                                    </div>
-                                    <div className="form-item">
-                                        <label>Nama Belakang</label>
-                                        <input type="text" defaultValue="" />
+                                    <div className="form-item full">
+                                        <label>Username</label>
+                                        <input type="text" defaultValue={user.username} />
                                     </div>
                                     <div className="form-item full">
                                         <label>Alamat Email</label>
-                                        <input type="email" defaultValue="JohnDoe1@gmail.com" disabled />
+                                        <input type="email" defaultValue={user.email} disabled />
                                     </div>
                                 </div>
 
@@ -68,7 +69,7 @@ const Profile = () => {
                             </form>
                         )}
 
-                        {(activeTab === "security" || activeTab === "notif" || activeTab === "privacy" || activeTab === "history") && (
+                        {(activeTab === "security" || activeTab === "notif") && (
                             <div className="developing-feature">
                                 <i className="ri-settings-4-line"></i>
                                 <p>Fitur ini sedang dalam pengembangan.</p>
@@ -81,5 +82,6 @@ const Profile = () => {
     </div>
   );
 };
+
 
 export default Profile;

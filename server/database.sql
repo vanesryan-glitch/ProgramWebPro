@@ -1,8 +1,13 @@
+-- ==========================================
 -- 1. DATABASE SETUP
+-- ==========================================
 CREATE DATABASE IF NOT EXISTS smart_noted;
 USE smart_noted;
 
--- 2. TABEL USERS
+-- ==========================================
+-- 2. TABEL USERS 
+-- (Fitur Role/Account Type Telah Dihapus)
+-- ==========================================
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -11,7 +16,9 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- ==========================================
 -- 3. TABEL KALENDER
+-- ==========================================
 CREATE TABLE IF NOT EXISTS kalender (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -25,7 +32,9 @@ CREATE TABLE IF NOT EXISTS kalender (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- ==========================================
 -- 4. TABEL CLOUD STORAGE
+-- ==========================================
 CREATE TABLE IF NOT EXISTS cloud_storage (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -37,6 +46,13 @@ CREATE TABLE IF NOT EXISTS cloud_storage (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- 6. DUMMY DATA
-INSERT INTO users (username, email, password) VALUES 
-('user_biasa', 'user@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+-- ==========================================
+-- 5. DUMMY DATA
+-- Password default: '123456' (Bcrypt Hash)
+-- ==========================================
+INSERT INTO users (username, email, password) 
+VALUES (
+    'user_biasa', 
+    'user@gmail.com', 
+    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'
+);

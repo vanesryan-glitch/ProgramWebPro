@@ -1,12 +1,25 @@
-﻿import React, { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const dropdownRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
+  
+  // Ambil data user dari localStorage
+  const user = JSON.parse(localStorage.getItem("user")) || { 
+    username: "Guest", 
+    email: "guest@example.com"
+  };
+
   const isActive = (path) => location.pathname === path ? "active" : "";
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -48,25 +61,22 @@ const Navbar = () => {
           className="profile-avatar-btn"
           onClick={() => setShowDropdown(!showDropdown)}
         >
-          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="User" />
+          <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.username}`} alt="User" />
         </button>
 
         {showDropdown && (
           <div className="profile-dropdown">
             <div className="dropdown-header">
-                <p>John Doe</p>
-                <p>JohnDoe1@gmail.com</p>
+                <p>{user.username}</p>
+                <p style={{ fontSize: '0.8rem', color: '#666' }}>{user.email}</p>
             </div>
             <Link to="/profile" className="dropdown-item" onClick={() => setShowDropdown(false)}>
               <i className="ri-user-settings-line"></i> Pengaturan Profil
             </Link>
-            <Link to="/dashboard" className="dropdown-item" onClick={() => setShowDropdown(false)}>
-              <i className="ri-dashboard-line"></i> Dashboard
-            </Link>
             <div className="dropdown-divider"></div>
-            <Link to="/" className="dropdown-item logout" onClick={() => setShowDropdown(false)}>
+            <button className="dropdown-item logout" onClick={handleLogout} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}>
               <i className="ri-logout-box-line"></i> Keluar
-            </Link>
+            </button>
           </div>
         )}
       </div>

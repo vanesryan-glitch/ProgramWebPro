@@ -5,12 +5,15 @@ import { Link } from "react-router-dom";
 const Dashboard = () => {
   const [showNotif, setShowNotif] = useState(false);
   const [showTranslate, setShowTranslate] = useState(false);
+  
+  // Ambil data user dari localStorage
+  const user = JSON.parse(localStorage.getItem("user")) || { username: "User" };
 
   return (
     <div className="dashboard-container">
       <div className="welcome-section">
         <div className="welcome-text">
-          <h2>Halo, John Doe! ??</h2>
+          <h2>Halo, {user.username}! 👋</h2>
           <p>Ayo lanjutkan belajarmu hari ini.</p>
         </div>
 
