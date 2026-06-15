@@ -1,3 +1,7 @@
+
+
+
+
 <?php
 require_once __DIR__ . '/../models/KalenderModel.php';
 
@@ -11,11 +15,18 @@ class KalenderController {
     }
 
     public function getKalender($user_id) {
+        if (!$user_id) return ["status" => "error", "message" => "User ID required"];
+
         $result = $this->kalenderModel->getAll($user_id);
         $events = [];
-        while ($row = $result->fetch_assoc()) {
-            $events[] = $row;
+        
+        // FIX: Validasi ketat jika data kueri kosong/null agar InfinityFree tidak crash
+        if ($result && $result->num_rows > 0) {
+            while ($row = $result->fetch_assoc()) {
+                $events[] = $row;
+            }
         }
+        
         return ["status" => "success", "data" => $events];
     }
 
@@ -39,6 +50,8 @@ class KalenderController {
     }
 
     public function toggleKalender($id, $user_id) {
+        if (!$id || !$user_id) return ["status" => "error", "message" => "Data tidak lengkap"];
+
         $res = $this->kalenderModel->toggle($id, $user_id);
         if ($res) {
             return ["status" => "success", "message" => "Status diperbarui"];
@@ -68,6 +81,8 @@ class KalenderController {
     }
 
     public function deleteKalender($id, $user_id) {
+        if (!$id || !$user_id) return ["status" => "error", "message" => "Data tidak lengkap"];
+
         $res = $this->kalenderModel->delete($id, $user_id);
         if ($res) {
             return ["status" => "success", "message" => "Berhasil menghapus jadwal"];
@@ -76,3 +91,10 @@ class KalenderController {
     }
 }
 ?>
+
+
+
+
+
+
+

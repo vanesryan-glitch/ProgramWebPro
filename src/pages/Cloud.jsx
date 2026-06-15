@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import "../styles/maincloud.css";
+import { API_BASE_URL } from "../config/api";
 
 const Cloud = () => {
   const user = JSON.parse(localStorage.getItem("user"));
@@ -8,11 +9,13 @@ const Cloud = () => {
   const [isUploading, setIsUploading] = useState(false);
   
   const [showEditModal, setShowEditModal] = useState(false);
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
+  const [previewItem, setPreviewItem] = useState(null);
   const [newName, setNewName] = useState("");
 
   const fileInputRef = useRef(null);
-  const API_URL = "http://127.0.0.1/tubes-webpro/backend/api/cloud.php";
+  const API_URL = `${API_BASE_URL}/cloud.php`;
 
   const fetchFiles = async () => {
     if (!user) return;
@@ -30,6 +33,15 @@ const Cloud = () => {
   useEffect(() => {
     fetchFiles();
   }, []);
+
+  const handlePreview = (item) => {
+    const isSupported = item.file_type.startsWith("image/") || item.file_type === "application/pdf";
+    if (isSupported) {
+      setPreviewItem(item);
+      setShowPreviewModal(true);
+    }
+    // Jika tidak didukung (seperti Word), tidak melakukan apa-apa sesuai permintaan user
+  };
 
   const handleUpload = async (e) => {
     const file = e.target.files[0];
@@ -170,7 +182,14 @@ const Cloud = () => {
                                         </div>
 
                                         <div className="name-and-meta">
-                                            <a href={item.url} className="file-title-link">
+                                            <a 
+                                                href={item.url} 
+                                                className="file-title-link"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    handlePreview(item);
+                                                }}
+                                            >
                                                 {item.file_name}
                                             </a>
                                             <div className="meta-sub">
@@ -214,6 +233,28 @@ const Cloud = () => {
                     <div className="modal-btns-vanilla">
                         <button className="btn-cancel-vanilla" onClick={() => setShowEditModal(false)}>Batal</button>
                         <button className="btn-save-vanilla" onClick={handleRename}>Simpan</button>
+                    </div>
+                </div>
+            </div>
+        )}
+
+        {/* Modal Preview */}
+        {showPreviewModal && previewItem && (
+            <div className="modal-bg-vanilla" onClick={() => setShowPreviewModal(false)}>
+                <div className="modal-box-preview" onClick={(e) => e.stopPropagation()}>
+                    <div className="preview-header">
+                        <h3>{previewItem.file_name}</h3>
+                        <button className="btn-close-preview" onClick={() => setShowPreviewModal(false)}>
+                            <i className="ri-close-line"></i>
+                        </button>
+                    </div>
+
+                    <div className="preview-body">
+                        {previewItem.file_type.startsWith("image/") ? (
+                            <img src={previewItem.url} alt={previewItem.file_name} />
+                        ) : (
+                            <iframe src={previewItem.url} title="PDF Preview" />
+                        )}
                     </div>
                 </div>
             </div>

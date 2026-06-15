@@ -315,6 +315,112 @@
     color: #1e293b;
 }
 
+/* Modal Preview Specific */
+.modal-box-preview {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 24px;
+    width: 95%;
+    max-width: 1000px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 0 10px;
+}
+
+.preview-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+}
+
+.btn-close-preview {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #64748b;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-close-preview:hover {
+    color: #ef4444;
+}
+
+.preview-body {
+    flex: 1;
+    background-color: #f8fafc;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.preview-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.no-preview-container {
+    text-align: center;
+    padding: 40px;
+}
+
+.no-preview-container i {
+    font-size: 80px;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.no-preview-container p {
+    color: #64748b;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.btn-download-fallback {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #4f46e5;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-download-fallback:hover {
+    background-color: #4338ca;
+    transform: translateY(-2px);
+}
+
 .empty-box {
     padding: 80px 20px;
     text-align: center;

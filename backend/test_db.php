@@ -9,14 +9,14 @@ if ($db) {
     echo json_encode([
         "status" => "success",
         "message" => "Koneksi Database Berhasil!",
-        "database" => "smart_noted",
-        "server" => "127.0.0.1"
+        "database" => $database->getDbName(),
+        "host" => $database->getHost()
     ]);
 } else {
     echo json_encode([
         "status" => "error", 
         "message" => "Koneksi Database GAGAL!",
-        "hint" => "Pastikan MySQL di XAMPP sudah START dan database 'smart_noted' sudah dibuat."
+        "hint" => "Pastikan kredensial di config/Database.php sudah benar dan database tujuan mengizinkan koneksi."
     ]);
 }
 ?>

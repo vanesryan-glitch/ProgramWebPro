@@ -1,5 +1,6 @@
 ﻿import React, { useState } from "react";
 import "../styles/mainlogin.css";
+import { API_BASE_URL } from "../config/api";
 import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
@@ -11,7 +12,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const apiUrl = "http://127.0.0.1/tubes-webpro/backend/api/login.php";
+      const apiUrl = `${API_BASE_URL}/login.php`;
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

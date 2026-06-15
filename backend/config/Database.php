@@ -1,9 +1,9 @@
 <?php
 class Database {
-    private $host = "127.0.0.1";
-    private $db_name = "smart_noted";
-    private $username = "root";
-    private $password = "";
+    private $host = "sql206.infinityfree.com"; 
+    private $db_name = "if0_42177413_smartnoted"; 
+    private $username = "if0_42177413"; 
+    private $password = "vLagzcsFeNicHtq"; 
     public $conn;
 
     public function getConnection() {

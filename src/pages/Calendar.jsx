@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "../styles/mainkalender.css";
+import { API_BASE_URL } from "../config/api";
 
 const Calendar = () => {
   const user = JSON.parse(localStorage.getItem("user"));
@@ -25,7 +26,7 @@ const Calendar = () => {
     description: ""
   });
 
-  const API_URL = "http://127.0.0.1/tubes-webpro/backend/api/kalender.php";
+  const API_URL = `${API_BASE_URL}/kalender.php`;
 
   const fetchTasks = async () => {
     if (!user) return;

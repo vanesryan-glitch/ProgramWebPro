@@ -1,5 +1,5 @@
-CREATE DATABASE smart_noted;
-USE smart_noted;
+-- Pilih database hosting melalui phpMyAdmin sebelum mengimpor file ini.
+-- Shared hosting biasanya tidak mengizinkan perintah CREATE DATABASE atau USE.
 
 -- ========================
 -- TABLE: users
