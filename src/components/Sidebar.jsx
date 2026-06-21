@@ -1,5 +1,4 @@
-﻿import React from "react";
-const Sidebar = ({ activeItem, onMenuClick }) => {
+﻿const Sidebar = ({ activeItem, onMenuClick }) => {
   const menuItems = [
     { id: "edit", icon: "ri-user-settings-line", label: "Edit Profile" },
     { id: "security", icon: "ri-lock-password-line", label: "Keamanan" },

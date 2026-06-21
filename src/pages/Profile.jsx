@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../styles/mainprofile.css";
 
 const Profile = () => {
@@ -9,7 +9,7 @@ const Profile = () => {
     username: "Guest", 
     email: "guest@example.com"
   };
-  const [user, setUser] = useState(storedUser);
+  const [user] = useState(storedUser);
 
   return (
     <div className="profile-container">

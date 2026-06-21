@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+﻿import { useState } from "react";
 import "../styles/mainregister.css";
 import { API_BASE_URL } from "../config/api";
 import { Link, useNavigate } from "react-router-dom";
@@ -24,7 +24,7 @@ const Register = () => {
       let result;
       try {
         result = JSON.parse(text);
-      } catch (err) {
+      } catch {
         console.error("Raw response:", text);
         alert("Server Error (Bukan JSON):\n" + text.substring(0, 200));
         return;

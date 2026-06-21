@@ -1,5 +1,4 @@
-﻿import React from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
+﻿import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -61,3 +60,21 @@ function App() {
 }
 
 export default App;
+
+
+    // import { useEffect } from 'react';
+    // import Cloud from './pages/Cloud';
+
+    // function App() {
+    //   useEffect(() => {
+    //     // Otomatis set data user di localStorage sehingga Cloud.jsx dapat membaca user_id
+    //     const mockUser = { id: 1, username: 'user_biasa' };
+    //     localStorage.setItem("user", JSON.stringify(mockUser));
+    //   }, []);
+
+    //   return (
+    //     <Cloud />
+    //   );
+    // }
+
+    // export default App;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import "../styles/maincloud.css";
 import { API_BASE_URL } from "../config/api";
 
@@ -25,13 +25,14 @@ const Cloud = () => {
       if (result.status === "success") {
         setCloudItems(result.data);
       }
-    } catch (error) {
-      console.error("Fetch error:", error);
+    } catch (e) {
+      console.error("Fetch error:", e);
     }
   };
 
   useEffect(() => {
     fetchFiles();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handlePreview = (item) => {
@@ -40,7 +41,7 @@ const Cloud = () => {
       setPreviewItem(item);
       setShowPreviewModal(true);
     }
-    // Jika tidak didukung (seperti Word), tidak melakukan apa-apa sesuai permintaan user
+   
   };
 
   const handleUpload = async (e) => {
@@ -63,7 +64,7 @@ const Cloud = () => {
       } else {
         alert("Upload gagal: " + result.message);
       }
-    } catch (error) {
+    } catch {
       alert("Gagal terhubung ke server");
     } finally {
       setIsUploading(false);
@@ -88,7 +89,7 @@ const Cloud = () => {
         setShowEditModal(false);
         fetchFiles();
       }
-    } catch (error) {
+    } catch {
       alert("Gagal mengubah nama");
     }
   };
@@ -103,7 +104,7 @@ const Cloud = () => {
         if (result.status === "success") {
           fetchFiles();
         }
-      } catch (error) {
+      } catch {
         alert("Gagal menghapus file");
       }
     }

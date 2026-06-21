@@ -8,9 +8,7 @@ $db = $database->getConnection();
 if ($db) {
     echo json_encode([
         "status" => "success",
-        "message" => "Koneksi Database Berhasil!",
-        "database" => $database->getDbName(),
-        "host" => $database->getHost()
+        "message" => "Koneksi Database Berhasil!"
     ]);
 } else {
     echo json_encode([

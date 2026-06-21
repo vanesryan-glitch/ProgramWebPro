@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "../styles/mainkalender.css";
 import { API_BASE_URL } from "../config/api";
 
@@ -37,13 +37,14 @@ const Calendar = () => {
       if (result.status === "success") {
         setAllTasks(result.data.map(t => ({ ...t, completed: parseInt(t.completed) === 1 })));
       }
-    } catch (error) {
-      console.error("Fetch error:", error);
+    } catch (e) {
+      console.error("Fetch error:", e);
     }
   };
 
   useEffect(() => {
     fetchTasks();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentDate]);
 
   const renderCalendarDays = () => {
@@ -95,7 +96,7 @@ const Calendar = () => {
       } else {
         alert("Error: " + result.message);
       }
-    } catch (error) {
+    } catch {
       alert("Gagal terhubung ke server");
     }
   };
@@ -121,7 +122,7 @@ const Calendar = () => {
       if (result.status === "success") {
         fetchTasks();
       }
-    } catch (error) {
+    } catch {
       alert("Gagal menghapus");
     }
   };
@@ -137,7 +138,7 @@ const Calendar = () => {
       if (result.status === "success") {
         fetchTasks();
       }
-    } catch (error) {
+    } catch {
       alert("Gagal update status");
     }
   };

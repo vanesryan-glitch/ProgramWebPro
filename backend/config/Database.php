@@ -1,23 +1,19 @@
 <?php
 class Database {
-    private $host = "sql206.infinityfree.com"; 
-    private $db_name = "if0_42177413_smartnoted"; 
-    private $username = "if0_42177413"; 
-    private $password = "vLagzcsFeNicHtq"; 
+    private $host     = "127.0.0.1";
+    private  $db_name  = "sistem18_smartnoted";
+    private $username = "root";
+    private $password = "";
     public $conn;
 
     public function getConnection() {
         $this->conn = null;
         try {
-            // Gunakan mysqli dengan mode error reporting off agar tidak mengganggu output JSON
-            mysqli_report(MYSQLI_REPORT_OFF);
+            mysqli_report(MYSQLI_REPORT_STRICT | MYSQLI_REPORT_ERROR);
             $this->conn = new mysqli($this->host, $this->username, $this->password, $this->db_name);
-            
-            if ($this->conn->connect_error) {
-                return null;
-            }
+            $this->conn->set_charset("utf8mb4");
         } catch (Exception $e) {
-            return null;
+            $this->conn = null;
         }
         return $this->conn;
     }
